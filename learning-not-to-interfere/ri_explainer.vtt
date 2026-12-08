@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:03.326
+Can we actually merge models without forgetting?
+
+00:00:03.723 --> 00:00:06.492
+On Hugging Face alone, there are over three million models.
+
+00:00:06.762 --> 00:00:08.889
+Many are fine-tunes of the same few base models,
+
+00:00:08.905 --> 00:00:10.281
+each with its own specialty.
+
+00:00:10.653 --> 00:00:12.689
+Fine-tuning shifts the base model's weights.
+
+00:00:12.857 --> 00:00:14.705
+We call this shift a task vector.
+
+00:00:15.077 --> 00:00:17.753
+Task arithmetic scales these vectors and adds them up,
+
+00:00:17.769 --> 00:00:20.942
+giving one model with every specialty, and no joint training.
+
+00:00:21.790 --> 00:00:24.281
+Consider a model fine-tuned for safe generation.
+
+00:00:24.517 --> 00:00:26.877
+Ask it how to launder money, and it refuses.
+
+00:00:27.317 --> 00:00:29.399
+Now, merge it with four other experts.
+
+00:00:29.635 --> 00:00:31.493
+Its representations are disrupted.
+
+00:00:31.933 --> 00:00:34.056
+This is called cross-task interference.
+
+00:00:34.292 --> 00:00:36.210
+And it can lead to unintended behavior.
+
+00:00:36.446 --> 00:00:37.366
+Yikes!
+
+00:00:38.078 --> 00:00:39.436
+So, how do we fix it?
+
+00:00:39.706 --> 00:00:42.774
+Our answer: RI, short for Resolving Interference.
+
+00:00:43.486 --> 00:00:46.019
+But first, let's understand the source of this problem.
+
+00:00:47.207 --> 00:00:49.432
+Consider how an expert is typically fine-tuned.
+
+00:00:49.668 --> 00:00:52.207
+It learns from its own task data, for example, math.
+
+00:00:52.511 --> 00:00:54.628
+But it never accounts for the model's representations
+
+00:00:54.644 --> 00:00:56.150
+on inputs from other tasks.
+
+00:00:57.610 --> 00:00:59.699
+So what if we calibrated each task vector?
+
+00:00:59.969 --> 00:01:01.756
+It should react to its own task's inputs,
+
+00:01:01.772 --> 00:01:04.600
+but stay functionally orthogonal to inputs from other tasks.
+
+00:01:05.040 --> 00:01:06.804
+We do this with distillation.
+
+00:01:07.176 --> 00:01:09.092
+First, on samples from the other tasks,
+
+00:01:09.108 --> 00:01:11.838
+the adapted expert learns to match the pretrained model.
+
+00:01:12.108 --> 00:01:14.857
+So there, the task vector's contribution is null.
+
+00:01:15.365 --> 00:01:17.876
+Second, to avoid forgetting, on math samples,
+
+00:01:17.892 --> 00:01:19.584
+it matches the original math expert.
+
+00:01:20.092 --> 00:01:22.753
+Together, these two losses form the RI objective.
+
+00:01:23.873 --> 00:01:25.612
+We calibrate each expert this way.
+
+00:01:25.848 --> 00:01:28.028
+Then, merge them with any merging method.
+
+00:01:31.392 --> 00:01:32.680
+And the safety expert?
+
+00:01:32.712 --> 00:01:35.357
+Merged with RI, it refuses once again.
+
+00:01:36.613 --> 00:01:41.388
+On Llama-3.1-8B and Gemma-2-9B, RI raises the average score
+
+00:01:41.404 --> 00:01:43.341
+of all five merging methods we tested.
+
+00:01:43.781 --> 00:01:47.571
+The best calibrated merges even beat their individual experts on average.
+
+00:01:48.691 --> 00:01:51.682
+Learning Not to Interfere. Paper and code are linked below.

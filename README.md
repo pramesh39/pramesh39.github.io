@@ -24,18 +24,21 @@ I'm honored to be a recipient of the Herbert P. Haley Fellowship, Georgia Tech 2
 ---
 ## **Pre-Print**
 
-### **Resolving Interference (RI): Disentangling Models for Improved Model Merging**
+### **Learning Not to Interfere: Adapting Experts for Model Merging**
 **Pratik Ramesh**, George Stoica, Arun Iyer, Leshem Choshen, Judy Hoffman    
 
 
 <div class="actions button-container">
     <div class="button-group">
         <button onclick="window.location.href='https://arxiv.org/pdf/2603.13467'" class="button">Paper</button>
-        <button onclick="window.location.href='https://github.com/pramesh39/resolving_interference'" class="button">Code</button>
+        <button onclick="window.location.href='https://github.com/pramesh39/learning-not-to-interfere'" class="button">Code</button>
+        <button onclick="window.location.href='/learning-not-to-interfere/'" class="button">Blog</button>
     </div>
 </div>
 
-![KnOTS](/assets/Resolving_Interference.png)
+![Learning Not to Interfere](/learning-not-to-interfere/fig_ri_method.png)
+
+---
 ## **Publications**
 
 ### **Model Merging with SVD to tie the KnOTS**
